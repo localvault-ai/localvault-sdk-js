@@ -1,0 +1,35 @@
+{
+  "name": "@localvault/sdk",
+  "version": "0.2.1",
+  "description": "JavaScript SDK for LocalVault, the on-premise AI platform by Sacco AI: client, CLI login and server-side identity",
+  "license": "MIT",
+  "author": "Sacco AI Consulting <info@saccoai.com>",
+  "homepage": "https://localvault.ai",
+  "repository": { "type": "git", "url": "git+https://github.com/localvault-ai/localvault-sdk-js.git" },
+  "bugs": "https://github.com/localvault-ai/localvault-sdk-js/issues",
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    },
+    "./server": {
+      "import": { "types": "./dist/server/index.d.ts", "default": "./dist/server/index.js" },
+      "require": { "types": "./dist/cjs/server/index.d.ts", "default": "./dist/cjs/server/index.js" }
+    }
+  },
+  "typesVersions": { "*": { "server": ["./dist/server/index.d.ts"] } },
+  "files": ["dist"],
+  "engines": { "node": "^20.19.0 || ^22.12.0 || >=23" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json"
+  },
+  "dependencies": { "jose": "^6.2.18", "zod": "^4.4.3" },
+  "devDependencies": { "@types/node": "^24.13.3", "typescript": "~6.0.2", "vitest": "^4.1.10" }
+}

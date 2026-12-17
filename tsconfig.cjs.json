@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": { "module": "commonjs", "moduleResolution": "node10", "ignoreDeprecations": "6.0", "outDir": "./dist/cjs" }
+}
